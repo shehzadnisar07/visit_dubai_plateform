@@ -1,0 +1,64 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: visa-platform-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: visa_platform
+      MYSQL_USER: visa_app
+      MYSQL_PASSWORD: visa_local_dev_pw
+      MYSQL_ROOT_PASSWORD: visa_local_root_pw
+      TZ: UTC
+    command:
+      - --default-time-zone=+00:00
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pvisa_local_root_pw"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: visa-platform-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  minio:
+    # Drop-in replacement since MinIO removed official minio/minio images from Docker Hub
+    image: pgsty/minio:latest
+    container_name: visa-platform-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: visa_minio_admin
+      MINIO_ROOT_PASSWORD: visa_minio_local_dev_pw
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/minio/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql_data:
+  redis_data:
+  minio_data:
