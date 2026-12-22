@@ -1,0 +1,62 @@
+# ============================================================================
+# Java / Maven / Spring Boot
+# ============================================================================
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+replay_pid*
+
+# ============================================================================
+# Secrets, Keys, Certificates & Local Overrides (NEVER commit)
+# ============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+secrets/
+**/application-secret*.yml
+**/application-secret*.properties
+**/application-local-override*.yml
+docker-compose.override.yml
+
+# ============================================================================
+# Database Dumps & Temporary / Backup Files
+# ============================================================================
+*.dump
+*.sql.gz
+*.tmp
+*.bak
+*.swp
+*~
+
+# ============================================================================
+# Future React Frontend (Step 12)
+# ============================================================================
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# ============================================================================
+# IDEs & OS
+# ============================================================================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
