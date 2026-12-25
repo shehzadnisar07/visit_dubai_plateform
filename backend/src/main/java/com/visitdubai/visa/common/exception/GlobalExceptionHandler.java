@@ -14,6 +14,8 @@ import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -84,6 +86,24 @@ public class GlobalExceptionHandler {
 				HttpStatus.NOT_FOUND,
 				"ENDPOINT_NOT_FOUND",
 				"Requested endpoint does not exist.",
+				request);
+	}
+
+	@ExceptionHandler(AuthenticationException.class)
+	public ProblemDetail handleAuthentication(AuthenticationException ex, HttpServletRequest request) {
+		return buildProblem(
+				HttpStatus.UNAUTHORIZED,
+				"UNAUTHORIZED",
+				"Authentication is required to access this resource.",
+				request);
+	}
+
+	@ExceptionHandler(AccessDeniedException.class)
+	public ProblemDetail handleAccessDenied(AccessDeniedException ex, HttpServletRequest request) {
+		return buildProblem(
+				HttpStatus.FORBIDDEN,
+				"FORBIDDEN",
+				"You do not have permission to perform this action.",
 				request);
 	}
 

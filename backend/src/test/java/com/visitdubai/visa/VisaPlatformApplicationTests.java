@@ -12,6 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -60,7 +61,18 @@ class VisaPlatformApplicationTests {
 	}
 
 	@Test
-	void unknownEndpointReturnsRfc9457ProblemDetail() throws Exception {
+	void unauthenticatedRequestToUnknownEndpointReturns401ProblemDetail() throws Exception {
+		mockMvc.perform(get("/api/v1/does-not-exist"))
+				.andExpect(status().isUnauthorized())
+				.andExpect(header().exists("X-Request-Id"))
+				.andExpect(jsonPath("$.errorCode").value("UNAUTHORIZED"))
+				.andExpect(jsonPath("$.requestId").isNotEmpty())
+				.andExpect(jsonPath("$.timestamp").isNotEmpty());
+	}
+
+	@Test
+	@WithMockUser
+	void authenticatedRequestToUnknownEndpointReturns404ProblemDetail() throws Exception {
 		mockMvc.perform(get("/api/v1/does-not-exist"))
 				.andExpect(status().isNotFound())
 				.andExpect(header().exists("X-Request-Id"))

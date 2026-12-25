@@ -16,3 +16,10 @@ logging:
   level:
     com.visitdubai.visa: DEBUG
     org.flywaydb: INFO
+
+app:
+  security:
+    jwt:
+      allow-ephemeral-keys: true
+    refresh-cookie:
+      secure: false

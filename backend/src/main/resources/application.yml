@@ -57,3 +57,21 @@ management:
 logging:
   pattern:
     console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] [req:%X{requestId:-none}] %logger{36} - %msg%n"
+
+app:
+  security:
+    jwt:
+      issuer: ${JWT_ISSUER:https://api.visitdubai.visa}
+      access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:PT15M}
+      refresh-token-ttl: ${JWT_REFRESH_TOKEN_TTL:P7D}
+      password-reset-ttl: ${PASSWORD_RESET_TTL:PT1H}
+      private-key-pem: ${JWT_PRIVATE_KEY_PEM:}
+      public-key-pem: ${JWT_PUBLIC_KEY_PEM:}
+      allow-ephemeral-keys: false
+    refresh-cookie:
+      name: dvp_refresh_token
+      path: /api/v1/auth
+      same-site: Lax
+      secure: true
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
