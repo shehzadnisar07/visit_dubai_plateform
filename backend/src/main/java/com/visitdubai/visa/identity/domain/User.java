@@ -1,5 +1,6 @@
 package com.visitdubai.visa.identity.domain;
 
+import com.visitdubai.visa.common.util.UuidV7Generator;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -106,7 +107,7 @@ public class User {
 	void onCreate() {
 		Instant now = Instant.now();
 		if (this.publicId == null) {
-			this.publicId = UUID.randomUUID();
+			this.publicId = UuidV7Generator.next();
 		}
 		if (this.createdAt == null) {
 			this.createdAt = now;

@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.visitdubai.visa.TestcontainersConfiguration;
+import com.visitdubai.visa.common.util.UuidV7Generator;
 import com.visitdubai.visa.identity.domain.Role;
 import com.visitdubai.visa.identity.domain.User;
 import com.visitdubai.visa.identity.domain.UserType;
@@ -89,6 +90,11 @@ class AuthAndRbacIntegrationTest {
 				.andReturn();
 
 		String accessToken = extractAccessToken(regResult);
+		UUID userPublicId = UUID.fromString(extractUserPublicId(regResult));
+		assertThat(userPublicId.version()).isEqualTo(7);
+		assertThat(userPublicId.variant()).isEqualTo(2);
+		assertThat(UuidV7Generator.extractTimestamp(userPublicId)).isNotNull();
+
 		Cookie refreshCookie = extractRefreshCookie(regResult);
 		assertThat(refreshCookie).isNotNull();
 		assertThat(refreshCookie.getValue()).isNotBlank();

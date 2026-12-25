@@ -5,6 +5,7 @@ import com.visitdubai.visa.common.exception.ConflictException;
 import com.visitdubai.visa.common.exception.ForbiddenException;
 import com.visitdubai.visa.common.exception.ResourceNotFoundException;
 import com.visitdubai.visa.common.exception.UnauthorizedException;
+import com.visitdubai.visa.common.util.UuidV7Generator;
 import com.visitdubai.visa.identity.domain.PasswordResetToken;
 import com.visitdubai.visa.identity.domain.RefreshToken;
 import com.visitdubai.visa.identity.domain.Role;
@@ -83,7 +84,7 @@ public class AuthService {
 				.orElseThrow(() -> new IllegalStateException("System role CUSTOMER is missing from database."));
 
 		User user = new User(
-				UUID.randomUUID(),
+				UuidV7Generator.next(),
 				normalizedEmail,
 				passwordEncoder.encode(request.password()),
 				request.fullName().trim(),
@@ -93,7 +94,7 @@ public class AuthService {
 		user.addRole(customerRole);
 
 		User savedUser = userRepository.saveAndFlush(user);
-		return issueSession(savedUser, UUID.randomUUID(), metadata);
+		return issueSession(savedUser, UuidV7Generator.next(), metadata);
 	}
 
 	@Transactional
@@ -110,7 +111,7 @@ public class AuthService {
 			throw new ForbiddenException("ACCOUNT_NOT_ACTIVE", "Your account is currently suspended or locked.");
 		}
 
-		return issueSession(user, UUID.randomUUID(), metadata);
+		return issueSession(user, UuidV7Generator.next(), metadata);
 	}
 
 	@Transactional(noRollbackFor = UnauthorizedException.class)

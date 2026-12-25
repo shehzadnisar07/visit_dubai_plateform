@@ -1,5 +1,6 @@
 package com.visitdubai.visa.common.web;
 
+import com.visitdubai.visa.common.util.UuidV7Generator;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,7 +28,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
 			FilterChain filterChain) throws ServletException, IOException {
 
 		String incoming = request.getHeader(REQUEST_ID_HEADER);
-		String requestId = isSafeCorrelationId(incoming) ? incoming.trim() : UUID.randomUUID().toString();
+		String requestId = isSafeCorrelationId(incoming) ? incoming.trim() : UuidV7Generator.next().toString();
 
 		MDC.put(MDC_REQUEST_ID_KEY, requestId);
 		response.setHeader(REQUEST_ID_HEADER, requestId);

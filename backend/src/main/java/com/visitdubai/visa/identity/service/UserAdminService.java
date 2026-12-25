@@ -4,6 +4,7 @@ import com.visitdubai.visa.common.exception.BusinessRuleException;
 import com.visitdubai.visa.common.exception.ConflictException;
 import com.visitdubai.visa.common.exception.ForbiddenException;
 import com.visitdubai.visa.common.exception.ResourceNotFoundException;
+import com.visitdubai.visa.common.util.UuidV7Generator;
 import com.visitdubai.visa.common.web.PagedResponse;
 import com.visitdubai.visa.identity.domain.Role;
 import com.visitdubai.visa.identity.domain.User;
@@ -86,7 +87,7 @@ public class UserAdminService {
 		Set<Role> resolvedRoles = resolveAndValidateRoles(actor, UserType.STAFF, request.roleCodes());
 
 		User staff = new User(
-				UUID.randomUUID(),
+				UuidV7Generator.next(),
 				normalizedEmail,
 				passwordEncoder.encode(request.password()),
 				request.fullName().trim(),
